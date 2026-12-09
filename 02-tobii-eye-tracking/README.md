@@ -43,5 +43,4 @@ Run **SAM 3** segmentation on each video frame and look up the object under each
 ## Mistakes and what I'd do differently
 
 - **No planned task area.** The recording wasn't planned around a single snapshot, so when the head turned, fixations fell outside it and were lost from the heatmap and metrics. *Next time:* take the snapshot first and keep the task inside that area.
-- **Assumed automatic mapping would be available.** I expected the assisted mapping feature, but it wasn't in this installation, so all mapping was manual. That's fine for 24 seconds but won't scale. *Lesson:* check the tool's available features before planning the analysis.
 - **Started with a very short clip.** Good for learning the workflow, but too short to show realistic attention patterns. *Next time:* record a planned test session that matches a real lab task.
