@@ -32,6 +32,3 @@ This repository documents what I built, tested and learned during the semester. 
 
 Python · speech-to-text (Whisper) · speaker diarization · LLM-based verification · evaluation (WER, precision/recall) · human-in-the-loop review design · eye-tracking analysis (fixations, heatmaps, AOIs) · vision foundation models (SAM 3, VLMs) · Figma prototyping · instructional design · technical training
 
-## Contact
-
-[LinkedIn](https://www.linkedin.com/in/vivek-c-465473185/) · [GitHub](https://github.com/Vivekc815)
