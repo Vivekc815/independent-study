@@ -61,6 +61,16 @@ Because they fail differently, the pipeline runs the rule-based check first and 
 
 ## What I learned
 
-- Two imperfect checks with different failure modes can be combined into a better pipeline than either alone.
-- Human review works best when it is targeted: only low-confidence segments go to a person.
+- **Measure before choosing.** Benchmarking four speech-to-text models on the same clip, against a human reference, made the choice obvious: Whisper large-v3 had about half the error of the next best. Without the benchmark I would have picked on reputation.
+- **Two imperfect checks can beat one.** The rule-based check was precise but missed a lot; the LLM check caught more but raised many false alarms. Running the rule-based check first and the LLM second used the strengths of both.
+- **Human review works best when targeted.** Sending only low-confidence segments to a reviewer kept the human effort small while still catching real errors.
+- **Multi-source audio needs alignment first.** Two devices recording the same session start at different times; syncing them with cross-correlation was the step that made merging and speaker matching possible.
+- **Make it easy to run.** A one-command runner and an environment check made the pipeline usable by someone other than me.
 
+## Mistakes and what I'd do differently
+
+- **Short replies counted as questions.** My first output counted bare "Okay" and "Yeah" as student questions, and some questions weren't paired with their replies. I only noticed during manual review. *Next time:* write the output rules (what counts as a question) before building the export, and test them on a few hand-labeled examples.
+- **Over-correcting made things worse.** After finding a dropped spoken number ("81"), I re-transcribed all silent gaps, but recovering *all* text added noise and lowered accuracy. I limited recovery to numbers. *Lesson:* fix the specific failure, then re-measure, instead of applying a broad fix.
+- **Trusting an LLM check too early.** On 19 hand-verified segments the LLM check had only 15.4% precision. Used alone, it would have flagged mostly correct segments. *Lesson:* validate an LLM judge against human labels before relying on it.
+- **A simple role heuristic.** "The person who speaks most is the instructor" worked for this session but won't hold for every recording. *Next time:* treat it as a default that a human confirms.
+- **Messy runtime numbers.** My first runtime measurements weren't clean enough to report and had to be rerun. *Next time:* fix the hardware, input and warm-up conditions before timing anything.
