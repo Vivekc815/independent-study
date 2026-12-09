@@ -5,7 +5,6 @@ Independent study with **Dr. Kang** at the University of Florida.
 
 This repository documents what I built, tested and learned during the semester. It covers four areas of work: a human-in-the-loop dataset pipeline, eye-tracking analysis, vision-model research, and lab data collection.
 
-> **Note on data:** Lab recordings, participant data, annotation data and internal lab code are not included. This repo has write-ups, methods and results summaries only.
 
 ## Projects
 
