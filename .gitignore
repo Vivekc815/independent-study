@@ -1,0 +1,21 @@
+# Never commit lab data or recordings
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.tobii*
+*.zip
+data/
+recordings/
+raw/
+
+# Local / OS / editor files
+.DS_Store
+*.pages
+*.key
+.env
+.env.*
+__pycache__/
+.ipynb_checkpoints/
+.venv/

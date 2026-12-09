@@ -1,0 +1,35 @@
+# 2. Tobii Pro Eye-Tracking
+
+**Goal:** learn the Tobii Pro Lab workflow end to end, so the lab can analyse where people look during hands-on tasks.
+
+## Workflow I completed
+
+Using a 24-second **Tobii Pro Glasses 3** recording of a lab desk scene:
+
+1. Imported the recording into a new Pro Lab project.
+2. Replayed it with the gaze overlay and applied the **Tobii I-VT (Attention)** fixation filter.
+3. Imported a snapshot image of the desk scene.
+4. Mapped fixations onto the snapshot manually, skipping fixations that fell outside it.
+5. Generated a **heatmap**, a **gaze plot** (scan path) and an **opacity map**.
+6. Drew **Areas of Interest (AOIs)** around the main objects and exported an AOI metrics report over a Time of Interest.
+
+| Output | What it shows |
+|--------|---------------|
+| Heatmap | Where attention concentrated |
+| Gaze plot | Order and duration of fixations |
+| Opacity map | Areas seen vs. not seen |
+| AOI metrics | Total fixation duration, fixation count, time to first fixation, per object |
+
+## Result
+
+Most visual attention fell on the laptop screen, with brief fixations on a bag on the desk and the wall switch.
+
+## Challenges
+
+- **Head movement limits snapshot mapping.** The scene camera covers far more than one snapshot as the head turns, so fixations outside the snapshot are lost from the heatmap and metrics.
+- **No automatic mapping.** The assisted real-world mapping option wasn't available in this installation, so mapping was manual: fine for short clips, slow for long ones.
+- **Recordings need a planned task area.** Clean results need the snapshot taken first and the task kept inside it.
+
+## Proposed next step
+
+Run **SAM 3** segmentation on each video frame and look up the object under each gaze point. This labels what the person is looking at directly in the video and removes the need for a fixed snapshot. VLMs could then describe the scene and the action.
